@@ -1,0 +1,9 @@
+export type PlayerId = 'A' | 'B' | 'C' | 'D';
+export type Player = { id: PlayerId; name: string };
+export type ScoreMap = Record<number, Record<PlayerId, string>>;
+export type HandicapMode = 'all' | 'selected';
+export type PairHandicap = { mode: HandicapMode; strokesToP1: number; strokesToP2: number; holesForP1: number[]; holesForP2: number[] };
+export type HoleResult = { status: 'pending' | 'draw' | 'win'; winner: PlayerId | null; net1: number | null; net2: number | null; pointDiff: -1 | 0 | 1 };
+export type RangeSummary = { p1Wins: number; p2Wins: number; diff: number; winner: PlayerId | null; details: Array<{ hole: number } & HoleResult> };
+export type MatchSummary = { p1: PlayerId; p2: PlayerId; front: RangeSummary; back: RangeSummary; total: RangeSummary };
+export type Transfer = { from: PlayerId; to: PlayerId; amount: number };
